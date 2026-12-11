@@ -1,45 +1,37 @@
-Create Database adat,
+Create Database database;
 
 Create table users (
-    id int primary key,
-    jelszo varchar(120) not null, required,
-    email varchar(120) not null, required,
-    nev varchar(200) not null, required,
-    szerep enum("Rendszergazda","Leltaros" DEFAULT "Leltaros")
-)
+    id int AUTO_INCREMENT primary key,
+    jelszo varchar(120) not null unique, 
+    email varchar(120) not null,
+    nev varchar(200) not null,
+    szerep enum('Rendszergazda','Leltaros') DEFAULT 'Leltaros',
+    aktiv_alkalmazott BIT not null, DEFAULT '1' 
+);
 
 Create table helyszinek (
-    raktar_id int primary key,
-    cim varchar(200) not null, required,
-    raktar_nev varchar(180) required, 
-    elvart_eszkoz_szam int required, --lehet nulla is asszem mert ha nincs és rendelni kell talán...
-)
-Create table polcok(
-    foreign key
-)
+    raktar_id AUTO_INCREMENT int primary key,
+    cim varchar(200) not null, 
+    raktar_nev varchar(180) not null, 
+    elvart_eszkoz_szam int not null,
+    polcok_szama int not null, 
+);
 
 Create table eszkozok (
     eszkoz_id int primary key,
-    nev varchar (150) unique, not null, required,
-    eszkoz_szam int required, 
-)
+    nev varchar (150) unique, not null,
+    eszkoz_szam int not null, --lehet nulla is asszem mert ha nincs és rendelni kell talán...?
+);
 
 Create table eszkoz_es_hely_kapcsolo_tabla (
-    eszkoz_id, --fk
-    raktar_id, --fk
-)
+    foreign key (eszkoz_id), --fk
+    foreign key (raktar_id), --fk
+);
+
 Create table eszkoz_mozgas (
     athelyezes_id  int primary key,
-    eszkoz_id int  foreign key,
-    raktar_id int  foreign key,
+    foreign key (eszkoz_id) int,
+    foreign key (raktar_id) int,
+    alapot enum('Áthelyezett', 'Vissza vitt', 'Kölcsön kért') DEFAULT 'Áthelyezett'
     athelyezes_ido CURRENT_TIMESTAMP(),
-)
-Create table eszkoz_mozgas_raktaron_belul (
-    athelyezes_id  int primary key,
-    eszkoz_id int  foreign key, --fk
-    polc_id int  foreign key, --fk 
-    athelyezes_ido CURRENT_TIMESTAMP(),
-)
-Create table (
-    
-)
+);

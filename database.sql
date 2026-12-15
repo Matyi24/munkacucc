@@ -1,4 +1,5 @@
-Create Database database;
+Create Database adatbazis;
+Use adatbazis;
 
 Create table users (
     id int AUTO_INCREMENT primary key,
@@ -17,21 +18,36 @@ Create table helyszinek (
     polcok_szama int not null, 
 );
 
-Create table eszkozok (
-    eszkoz_id int primary key,
-    nev varchar (150) unique, not null,
-    eszkoz_szam int not null, --lehet nulla is asszem mert ha nincs és rendelni kell talán...?
+Create table Tarolasi_helyek(
+    id int AUTO_INCREMENT primary key,
+    helyszin_id   INT not null REFERENCES helyszinek(id),
+    szulo_id      INT REFERENCES tarolasi_helyek(id),
+    nev           VARCHAR(150) NOT NULL,
 );
 
-Create table eszkoz_es_hely_kapcsolo_tabla (
-    foreign key (eszkoz_id), --fk
-    foreign key (raktar_id), --fk
+Create table kategoriak(
+    id int primary key,
+    nev varchar(150),
+    szulo_id int REFERENCES kategoria(id)
+)
+
+Create table eszkozok (
+    eszkoz_id int AUTO_INCREMENT primary key,
+    leltari_szam varchar(50) not null unique, 
+    nev varchar (150) unique not null,
+    eszkoz_szam int not null, --hány darab van 1 adott tárgybol
+    kategoria_id int not null REFERENCES kategoriak(id)
+    allapot enum('raktaron','selejtezve','kiadva') DEFAULT 'raktaron',
+    jelenlegi_hely int REFERENCES 
+    kiado_id int REFERENCES
 );
+
 
 Create table eszkoz_mozgas (
     athelyezes_id  int primary key,
-    foreign key (eszkoz_id) int,
-    foreign key (raktar_id) int,
+    REFERENCES (eszkoz_id) int,
+    REFERENCES (raktar_id) int,
+    athelyezes_uj_hely REFERENCES uj_raktar_id(id)
     alapot enum('Áthelyezett', 'Vissza vitt', 'Kölcsön kért') DEFAULT 'Áthelyezett'
     athelyezes_ido CURRENT_TIMESTAMP(),
 );

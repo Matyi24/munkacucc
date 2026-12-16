@@ -18,18 +18,15 @@ Create table helyszinek (
     polcok_szama int not null, 
 );
 
-Create table Tarolasi_helyek(
-    id int AUTO_INCREMENT primary key,
-    helyszin_id   INT not null REFERENCES helyszinek(id),
-    szulo_id      INT REFERENCES tarolasi_helyek(id),
-    nev           VARCHAR(150) NOT NULL,
-);
-
 Create table kategoriak(
     id int primary key,
     nev varchar(150),
     szulo_id int REFERENCES kategoria(id)
 )
+
+leltarozas(
+
+);
 
 Create table eszkozok (
     eszkoz_id int AUTO_INCREMENT primary key,

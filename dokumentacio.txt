@@ -1,0 +1,19 @@
+1 követelményspecifikáció
+- A Programnak leltárt kell kezelnie tehát tudnia kell embereket különböző pozoicioval kell tudnia eltárolni. Azokat megkülömböztetnie. Időpont tárolás.
+- A Rendszergazda tudnia kell embereket hozzáadni, eltávolitani, eszközöket hozzáadni és eltávolitani. Raktárt hozzáadni és az eszközök státuszát váltosztatni.
+- A leltárosnak meg kell hogy tudja nézni hogy miből mennyinek kéne lenni és el kéne tudnia tárolni hogy a valóságba hány van az adott raktárba státuszát váltosztatni. 
+
+2 Use case-ek Milyen műveleteket végezhetnek a felhasználók
+-
+-
+-
+
+3 User story-k Felhasználói szemszögből megfogalmazott igények
+-
+-
+
+4 Jogosultságok Ki mit láthat, hozhat létre, módosíthat vagy törölhet
+Rendszergazda: Mindent lát, hozhat létre új polcokat raktárat adhat hozzá és törölhet, mindent módosíthat. 
+Leltárosnak: Hozzá adhat eszközöket, megnézheti hogy milyen polcok vannak és szerkezheti hogy mi van adott polcokon és szerkrényekben. 
+Hozzáférhet egy eszközlistához. Eszközök mozgását tudja nyilvántartani.
+

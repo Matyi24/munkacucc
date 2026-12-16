@@ -1,19 +1,113 @@
-1 követelményspecifikáció
+1 Projektindítás
+(1) követelményspecifikáció
 - A Programnak leltárt kell kezelnie tehát tudnia kell embereket különböző pozoicioval kell tudnia eltárolni. Azokat megkülömböztetnie. Időpont tárolás.
 - A Rendszergazda tudnia kell embereket hozzáadni, eltávolitani, eszközöket hozzáadni és eltávolitani. Raktárt hozzáadni és az eszközök státuszát váltosztatni.
 - A leltárosnak meg kell hogy tudja nézni hogy miből mennyinek kéne lenni és el kéne tudnia tárolni hogy a valóságba hány van az adott raktárba státuszát váltosztatni. 
 
-2 Use case-ek Milyen műveleteket végezhetnek a felhasználók
--
--
--
+(2) Use case-ek 
+- modosítás
+- törlés 
+- hozzáadás
+- kiadás
+- meglévő eszközök pipálása
 
-3 User story-k Felhasználói szemszögből megfogalmazott igények
--
--
+(3) User story-k Felhasználói szemszögből megfogalmazott igények
+- Tudjon eszközöket kezelni és leltárt ellenőrizni.
+-raktárak és alkalmazottak hozzáadása
 
-4 Jogosultságok Ki mit láthat, hozhat létre, módosíthat vagy törölhet
+(4) Jogosultságok
 Rendszergazda: Mindent lát, hozhat létre új polcokat raktárat adhat hozzá és törölhet, mindent módosíthat. 
 Leltárosnak: Hozzá adhat eszközöket, megnézheti hogy milyen polcok vannak és szerkezheti hogy mi van adott polcokon és szerkrényekben. 
 Hozzáférhet egy eszközlistához. Eszközök mozgását tudja nyilvántartani.
 
+2 Rendszertervezés:
+
+Architektúra kiválasztása
+
+- Frontend - backend - adatbázis
+
+Adatmodell
+
+- users
+- helyszinek
+- kategoriak
+- eszkozok
+- eszkoz_mozgas
+
+UI tervezés
+
+-Sima unalmas oldal kevés css-el inkább a backend és adatbázis átgondolása
+
+Jogosultsági modell:
+
+- Rendszergazda mindent lát  
+- Leltáros csak azt látja ami szükséges
+
+Technológiai döntések
+
+- Node.js, express, mysql, javascript
+
+3 Fejlesztői infrastruktúra:
+
+Repo létrehozása:
+- https://github.com/Matyi24/munkacucc.git
+
+Fejlesztői környezet:
+
+- Visual Studio Code
+- Heidi sql
+
+Adatbázis kapcsolat kialakítása:
+
+- A frontend a backend-en keresztül kommunikál az adatbázis-al.
+
+Kódolási konvenziók meghatározása:
+
+- Az elnevezések szavanként el vannak választva alsó vonással pl: 'eszkoz_mozgas'
+
+4 Fejlesztés:
+
+Felhasználókezelés:
+- a felhasználókat a backend az adatbázis alapján fogja kezelni.
+Jogosultásgkezelés:
+-2 Jogosultság:
+-Leltáros
+-Rendszergazda
+
+Helyinek kezelése:
+-raktar id az elsődleges kulcs
+-cim a raktár címe
+-raktar nev raktár neve pl: "Raktár A"  
+-polcok szama pl: '8 plc' 
+
+Mozgások kezelése:
+- Az eszközöket lehet raktárok között mozgatni amit
+- naplózás   
+
+Leltározás kezelése:
+- hely és eszközökre bontás
+
+Eltérések kezelése:   
+- nincsenek eltérések
+
+Frontend Bejelentkezési felület:
+- egyszerü Bejelentkezési felület nincs regisztráció a Rendszergazda add hozzá embereket.
+
+Frontend Navigáció és dashboard:
+- szimpla egyszerü és átlátható
+
+Eszközlista és adatlap:
+A következő modon tervezem:
+- Eszköz neve
+- mennyinek kéne lenni 
+- mennyi van
+- és a helye
+Leletározás felület:
+A következő modon tervezem:
+- Kiválasztunk egy raktárat (akár még azon belül egy polcot de ez még nem biztos ezen gondolkozom még) 
+-Ki írja hogy minek kéne lenni és ott lehetne kiválasztani eszközöket és státuszt adni neki pl elromlott/kiadva 
+
+Tesztelés:
+Unit, integrációs, API, frontend tesztek:
+-Node.js ben beépített teszt
+-kézi tesztelés

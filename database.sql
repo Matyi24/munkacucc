@@ -14,7 +14,6 @@ Create table helyszinek (
     raktar_id AUTO_INCREMENT int primary key,
     cim varchar(200) not null, 
     raktar_nev varchar(180) not null, 
-    elvart_eszkoz_szam int not null,
     polcok_szama int not null, 
 );
 

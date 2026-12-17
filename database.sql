@@ -3,33 +3,33 @@ Use adatbazis;
 
 Create table users (
     id int AUTO_INCREMENT primary key,
-    jelszo varchar(120) not null unique, 
-    email varchar(120) not null,
+    jelszo varchar(120) not null, 
+    email varchar(120) not null unique,
     nev varchar(200) not null,
-    szerep enum('Rendszergazda','Leltaros') DEFAULT 'Leltaros',
-    aktiv_alkalmazott BIT not null, DEFAULT '1' 
+    szerep enum('Rendszergazda','Leltaros') DEFAULT 'Leltaros', 
 );
 
 Create table helyszinek (
     raktar_id AUTO_INCREMENT int primary key,
     cim varchar(200) not null, 
     raktar_nev varchar(180) not null, 
-    polcok_szama int not null, 
+    polcok_szama int AUTO_INCREMENT not null unique, 
 );
 
 Create table kategoriak(
     id int primary key,
     nev varchar(150),
-    szulo_id int REFERENCES kategoria(id)
-)
+    szulo_id int REFERENCES kategoria(id) --stackoverflown láttam self reference
+);
 
 leltarozas(
-
+    id int AUTO_INCREMENT primary key;
+    
 );
 
 Create table eszkozok (
     eszkoz_id int AUTO_INCREMENT primary key,
-    leltari_szam varchar(50) not null unique, 
+    leltari_szam varchar(150) not null unique, 
     nev varchar (150) unique not null,
     eszkoz_szam int not null, --hány darab van 1 adott tárgybol
     kategoria_id int not null REFERENCES kategoriak(id)
@@ -45,5 +45,5 @@ Create table eszkoz_mozgas (
     REFERENCES (raktar_id) int,
     athelyezes_uj_hely REFERENCES uj_raktar_id(id)
     alapot enum('Áthelyezett', 'Vissza vitt', 'Kölcsön kért') DEFAULT 'Áthelyezett'
-    athelyezes_ido CURRENT_TIMESTAMP(),
+    athelyezes_ido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 );
